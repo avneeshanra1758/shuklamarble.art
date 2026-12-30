@@ -62,3 +62,7 @@ shukla/
 
 - Enquiry rows are stored in `enquiries` and also redirected to WhatsApp.
 - Upload new product images from Admin → Products → Add/Edit.
+
+
+
+Live demo: https://shuklamarble.art/
