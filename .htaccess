@@ -1,0 +1,48 @@
+Options -Indexes
+
+# SEO pretty URLs. Local MAMP path = /shukla/
+# On live domain root (shuklamarbleart.com) change RewriteBase to / and
+# update THE_REQUEST rules from /shukla/ to /
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /shukla/
+
+  # Don't rewrite real files/directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # ---- 301: old query / .php URLs → pretty URLs ----
+  RewriteCond %{THE_REQUEST} \s/shukla/product\.php\?slug=([a-zA-Z0-9\-]+)\s [NC]
+  RewriteRule ^ murti/%1? [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/shukla/category\.php\?slug=([a-zA-Z0-9\-]+)\s [NC]
+  RewriteRule ^ category/%1? [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/shukla/products\.php[\s?] [NC]
+  RewriteRule ^ products? [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/shukla/about\.php[\s?] [NC]
+  RewriteRule ^ about? [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/shukla/contact\.php[\s?] [NC]
+  RewriteRule ^ contact? [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/shukla/search\.php[\s?] [NC]
+  RewriteRule ^ search? [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/shukla/sitemap\.php[\s?] [NC]
+  RewriteRule ^ sitemap.xml? [R=301,L]
+
+  # ---- Pretty routes ----
+  RewriteRule ^products/?$ products.php [L,QSA]
+  RewriteRule ^about/?$ about.php [L,QSA]
+  RewriteRule ^contact/?$ contact.php [L,QSA]
+  RewriteRule ^search/?$ search.php [L,QSA]
+  RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+  RewriteRule ^robots\.txt$ robots.php [L,QSA]
+  RewriteRule ^site-map/?$ site-map.php [L,QSA]
+  RewriteRule ^category/([a-zA-Z0-9\-]+)/?$ category.php?slug=$1 [L,QSA]
+  RewriteRule ^murti/([a-zA-Z0-9\-]+)/?$ product.php?slug=$1 [L,QSA]
+</IfModule>
